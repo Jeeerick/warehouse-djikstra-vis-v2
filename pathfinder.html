@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse Pathfinder</title>
+  <link rel="stylesheet" href="pathfinder.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>Warehouse Pathfinder</h1>
+      <p>Find optimal paths between items and locations in your warehouse</p>
+    </header>
+
+    <div class="main-content">
+      <div class="control-panel">
+        <div class="panel-section">
+          <h3>Map Selection</h3>
+          <div class="button-group">
+            <button id="refreshMaps" class="btn btn-secondary">🔄 Refresh</button>
+            <select id="mapListSelect" class="dropdown"></select>
+            <button id="openMap" class="btn btn-primary">Open Map</button>
+            <button id="goToEditor" class="btn btn-secondary">Editor</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Path Planning</h3>
+          <div class="button-group">
+            <button id="selectItems" class="btn btn-primary">📦 Select Items/Nodes</button>
+            <button id="findPath" class="btn btn-success">🔍 Find Path</button>
+            <button id="clearSelection" class="btn btn-warning">🗑️ Clear</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Display Options</h3>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="showNodes" checked>
+              <span class="checkmark"></span>
+              Show Nodes
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="showEdges" checked>
+              <span class="checkmark"></span>
+              Show Edges
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Path Information</h3>
+          <div id="distanceDisplay" class="distance-display">Distance: -</div>
+          <div id="routeSteps" class="route-steps"></div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Debug</h3>
+          <button id="debugGraph" class="btn btn-secondary">🐛 Debug Graph</button>
+          <div id="debugInfo" class="debug-info"></div>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <div id="map" class="map">
+          <svg id="edgeLayer"></svg>
+          <svg id="pathLayer"></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="saved-maps">
+      <h3>Saved Maps</h3>
+      <div id="mapList" class="map-list"></div>
+    </div>
+  </div>
+
+  <!-- Item Selection Dialog -->
+  <div id="overlay" class="overlay"></div>
+  <div id="nodeDialog" class="dialog">
+    <div class="dialog-header">
+      <h3>Select Items for Path</h3>
+      <p>Select 2 or more items or nodes. The path will go through nodes where these items are located.</p>
+    </div>
+    
+    <div class="dialog-tabs">
+      <button class="tab-button active" data-tab="items">Items</button>
+      <button class="tab-button" data-tab="nodes">Nodes</button>
+    </div>
+    
+    <div class="dialog-content">
+      <div id="itemsTab" class="tab-content active">
+        <div class="search-box">
+          <input type="text" id="itemSearch" placeholder="Search items...">
+        </div>
+        <div id="itemList" class="selection-list"></div>
+        
+        <div class="selected-container">
+          <strong>Selected Items:</strong>
+          <div id="selectedItems" class="selected-items"></div>
+        </div>
+      </div>
+      
+      <div id="nodesTab" class="tab-content">
+        <div class="search-box">
+          <input type="text" id="nodeSearch" placeholder="Search nodes...">
+        </div>
+        <div id="nodeList" class="selection-list"></div>
+        
+        <div class="selected-container">
+          <strong>Selected Nodes:</strong>
+          <div id="selectedNodes" class="selected-items"></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="dialog-footer">
+      <button id="cancelItems" class="btn btn-secondary">Cancel</button>
+      <button id="confirmItems" class="btn btn-primary">Find Path</button>
+    </div>
+  </div>
+
+  <script src="pathfinder.js"></script>
+</body>
+</html>
